@@ -19,7 +19,7 @@ The CSS ids you will work with are:
  if the element with the lower index has a greater value compared
  to the element with the higher index*/
 async function bubbleSort(array) {
-  for (let i = 0; i <= array.length - 1; i++) {
+  for (let i = 0; i < array.length - 1; i++) {
     for (let j = array.length - 1; j >= i + 1; j--) {
       if (array[j].value < array[j - 1].value) {
         swap(array, j, j - 1);
@@ -41,10 +41,10 @@ async function quickSort(array, left, right) {
   if (right - left > 0) {
     var index = await partition(array, left, right);
     if (left < index - 1) {
-      quickSort(array, left, index - 1);
+      await quickSort(array, left, index - 1);
     }
     if (index < right) {
-      quickSort(array, index, right);
+      await quickSort(array, index, right);
     }
   }
 }
