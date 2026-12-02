@@ -18,7 +18,8 @@ function runProgram(){
 
   // one-time setup
   let interval = setInterval(newFrame, FRAMES_PER_SECOND_INTERVAL);   // execute newFrame every 0.0166 seconds (60 Frames per second)
-  $(document).on('eventType', handleEvent);                           // change 'eventType' to the type of event you want to handle
+  $(document).on('eventType', handleEvent);                          // change 'eventType' to the type of event you want to handle
+  startBall();
 
   ////////////////////////////////////////////////////////////////////////////////
   ///////////////////////// CORE LOGIC ///////////////////////////////////////////
@@ -88,15 +89,18 @@ function runProgram(){
   // the speed
   function movePaddles() {
     leftPaddle.y += leftPaddle.speedY;
+    leftPaddle.x += leftPaddle.speedX;
     rightPaddle.y += rightPaddle.speedY;
+    rightPaddle.x += rightPaddle.speedX;
   }
 
   // This function uses jquery to allow CSS elements(paddles) to move
   function redrawPaddles() {
     $("#leftPaddle").css('top', leftPaddle.y);
+    $("#leftPaddle").css('left', leftPaddle.x);
     $("#rightPaddle").css('top', rightPaddle.y);
+    $("#rightPaddle").css('left', rightPaddle.x);
   }
-
 
   // This function uses keyboard events to move the left and right 
   // paddles up and down
@@ -130,6 +134,15 @@ function runProgram(){
     }
   }
   
+  /*
+  function startBall() {
+    pong.x = parseFloat($(id).css("left"));
+    pong.y = parseFloat($(id).css("top"));
+    pong.speedX = randomNum = (Math.random() * 3 + 2) * (Math.random() > 0.5 ? -1 : 1);
+    pong.speedY = (Math.random() * 0.45 + 0.3) * (Math.random() < 0.5 ? -1 : 1);
+  }
+  */
+
   function endGame() {
     // stop the interval timer
     clearInterval(interval);
