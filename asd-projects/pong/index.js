@@ -36,8 +36,6 @@ function runProgram(){
     moveGameObjects();
     redrawGameObjects();
     detectWallCollisions(pong);
-    detectWallCollisions(leftPaddle);
-    detectWallCollisions(rightPaddle);
   }
 
   /* 
@@ -69,10 +67,11 @@ function runProgram(){
     pongInstance.height = $(id).height();
     pongInstance.x = parseFloat($(id).css("left"));
     pongInstance.y = parseFloat($(id).css("top"));
-    pongInstance.speedX = 0;
-    pongInstance.speedY = 0;
+    pongInstance.speedX;
+    pongInstance.speedY;
     pongInstance.bottom = pongInstance.y + pongInstance.height;
     pongInstance.rightSide = pongInstance.x + pongInstance.width;
+    pongInstance.startingPosition = pongInstance.x;
     return pongInstance;
   }
 
@@ -83,12 +82,13 @@ function runProgram(){
     paddleInstance.id = id;
     paddleInstance.width = $(id).width();
     paddleInstance.height = $(id).height();
-    paddleInstance.x;
-    paddleInstance.y;
-    paddleInstance.speedX;
-    paddleInstance.speedY;
+    paddleInstance.x = parseFloat($(id).css('left'));
+    paddleInstance.y = parseFloat($(id).css('top'));
+    paddleInstance.speedX = 0;
+    paddleInstance.speedY = 0;
     paddleInstance.bottom = paddleInstance.y + paddleInstance.height;
     paddleInstance.rightSide = paddleInstance.x + paddleInstance.width;
+    paddleInstance.startingPosition = paddleInstance.x;
     return paddleInstance;
   }
 
@@ -97,8 +97,8 @@ function runProgram(){
   // To change the speed, change the values being added in pong.speedX and pong.speedY 
   // The first digit will be the fastest it can go and the second is the slowest
   function startBall() {
-    pong.x = parseFloat($("#pong").css("left"));
-    pong.y = parseFloat($("#pong").css("top"));
+    //pong.x = parseFloat($("#pong").css("left"));
+   // pong.y = parseFloat($("#pong").css("top"));
     pong.speedX = (Math.random() * 8 + 3) * (Math.random() > 0.5 ? -1 : 1);
     pong.speedY = (Math.random() * 5 + 1) * (Math.random() < 0.5 ? -1 : 1);
   }
@@ -129,14 +129,25 @@ function runProgram(){
   // it off of whatever wall it hits by changing the speedX and speedY
   function detectWallCollisions(gameObject) {
     if (gameObject.x < LEFT_BOARD || gameObject.rightSide > BOARD_WIDTH) {
-      gameObject.x -= gameObject.speedX;
-      gameObject.speedX *= -1;
+      resetBall();
     }
     if (gameObject.y < TOP_BOARD || gameObject.bottom > BOARD_HEIGHT) {
       gameObject.y -= gameObject.speedY;
       gameObject.speedY *= -1;
     }
   }
+
+  // This function causes the ball to reset back to the middle of the board and move in a 
+  // random direction if the ball passes the left or right border(player misses the ball).
+  function resetBall() {
+    // Puts ball back in middle of board
+    pong.x = BOARD_WIDTH / 2;
+    pong.y = BOARD_HEIGHT / 2;
+    // Reused code to randomize speed and direction of pong after it resets
+    pong.speedX = (Math.random() * 8 + 3) * (Math.random() > 0.5 ? -1 : 1);
+    pong.speedY = (Math.random() * 5 + 1) * (Math.random() < 0.5 ? -1 : 1);
+  }
+
 
   // This function uses keyboard events to move the left and right 
   // paddles up and down
