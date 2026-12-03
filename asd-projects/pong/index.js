@@ -73,8 +73,8 @@ function runProgram(){
     pongInstance.y = parseFloat($(id).css("top"));
     pongInstance.speedX;
     pongInstance.speedY;
-    pongInstance.bottom = pongInstance.y + pongInstance.height;
-    pongInstance.rightSide = pongInstance.x + pongInstance.width;
+    //pongInstance.bottom = pongInstance.y + pongInstance.height;
+    //pongInstance.rightSide = pongInstance.x + pongInstance.width;
     pongInstance.startingPosition = pongInstance.x;
     return pongInstance;
   }
@@ -90,8 +90,8 @@ function runProgram(){
     paddleInstance.y = parseFloat($(id).css('top'));
     paddleInstance.speedX = 0;
     paddleInstance.speedY = 0;
-    paddleInstance.bottom = paddleInstance.y + paddleInstance.height;
-    paddleInstance.rightSide = paddleInstance.x + paddleInstance.width;
+    //paddleInstance.bottom = paddleInstance.y + paddleInstance.height;
+    //paddleInstance.rightSide = paddleInstance.x + paddleInstance.width;
     paddleInstance.startingPosition = paddleInstance.x;
     return paddleInstance;
   }
@@ -136,10 +136,10 @@ function runProgram(){
   // and makes the pong reset in the middle of the board if it hits the left and right border
   // (player misses the pong) by calling the resetBall function
   function pongCollisions() {
-    if (pong.x < LEFT_BOARD || pong.rightSide > BOARD_WIDTH) {
+    if (pong.x < LEFT_BOARD || pong.x + pong.width > BOARD_WIDTH) { // pong.x + pong.width = rightSide of paddle
       resetBall();
     }
-    if (pong.y < TOP_BOARD || pong.bottom > BOARD_HEIGHT) {
+    if (pong.y < TOP_BOARD || pong.y + pong.height > BOARD_HEIGHT) { //pong.y + pong.height = bottom of paddle
       pong.y -= pong.speedY;
       pong.speedY *= -1;
     }
@@ -151,8 +151,8 @@ function runProgram(){
     if (paddle.y < TOP_BOARD) {
       paddle.y = TOP_BOARD;
     }
-    if (paddle.bottom > BOARD_HEIGHT) {
-      paddle.y = BOARD_HEIGHT + paddle.height;
+    if (paddle.y + paddle.height > BOARD_HEIGHT) { //paddle.y + paddle.height = bottom of the paddle
+      paddle.y = BOARD_HEIGHT - paddle.height;
     }
   }
 
@@ -214,16 +214,20 @@ function runProgram(){
 
 /* 
 TODO: 
-Fix the bottom and right borders so the ball cannot go past/bounces off
-WILL WORK ONCE BOTTOM BORDER IS FIXED- Make code so paddles cannot go past top and bottom border - seperate function from pong bc it glitches
+DONE - Fix the bottom and right borders so the ball cannot go past/bounces off (instead of making a variable
+       for this step I had to write it as element.x + element.height/element.width for both pong and paddle)
+DONE - Make code so paddles cannot go past top and bottom border - seperate function from pong bc it glitches
 DONE - From line 212 the top border works so paddles cannot go past
 Make function so the pong will bounce off of the paddles
+Make a score board
 
 */
 
 /*
 CHANGES: 
 Changed detectWallCollisions(deleted) to pongCollisions(made new function)
+Commented out bottom and rightSide for both paddle and pong in Pong and Paddle make object function
+When doing collisions in both functions: added element x and element height/width
 Inside startBall function: commented out x and y values bc the Pong function already declared that
 Inside Pong function the speedX and speedY are declared but have no value bc it is later assigned in the startBall function
 Made new function to detect is the paddles go past top and bottom border
