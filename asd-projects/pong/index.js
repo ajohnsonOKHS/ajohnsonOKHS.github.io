@@ -19,7 +19,7 @@ function runProgram(){
   // one-time setup
   let interval = setInterval(newFrame, FRAMES_PER_SECOND_INTERVAL);   // execute newFrame every 0.0166 seconds (60 Frames per second)
   $(document).on('eventType', handleEvent);                          // change 'eventType' to the type of event you want to handle
-  //startBall();
+  startBall();
 
   ////////////////////////////////////////////////////////////////////////////////
   ///////////////////////// CORE LOGIC ///////////////////////////////////////////
@@ -29,8 +29,8 @@ function runProgram(){
   $(document).on('keyup', handleKeyUp);
 
   function update() {
-    movePaddles();
-    redrawPaddles();
+    moveGameObjects();
+    redrawGameObjects();
   }
 
   /* 
@@ -76,10 +76,10 @@ function runProgram(){
     paddleInstance.id = id;
     paddleInstance.width = $(id).width();
     paddleInstance.height = $(id).height();
-    paddleInstance.x = parseFloat($(id).css("left"));
-    paddleInstance.y = parseFloat($(id).css("top"));
-    paddleInstance.speedX = 0;
-    paddleInstance.speedY = 0;
+    paddleInstance.x;
+    paddleInstance.y;
+    paddleInstance.speedX;
+    paddleInstance.speedY;
     paddleInstance.bottom = paddleInstance.height + paddleInstance.y;
     paddleInstance.rightSide = paddleInstance.width + paddleInstance.x;
     return paddleInstance;
@@ -87,19 +87,23 @@ function runProgram(){
 
   // This function updates the y value of both paddles using
   // the speed
-  function movePaddles() {
+  function moveGameObjects() {
     leftPaddle.y += leftPaddle.speedY;
     leftPaddle.x += leftPaddle.speedX;
     rightPaddle.y += rightPaddle.speedY;
     rightPaddle.x += rightPaddle.speedX;
+    pong.y += pong.speedY;
+    pong.x += pong.speedX;
   }
 
   // This function uses jquery to allow CSS elements(paddles) to move
-  function redrawPaddles() {
+  function redrawGameObjects() {
     $("#leftPaddle").css('top', leftPaddle.y);
     $("#leftPaddle").css('left', leftPaddle.x);
     $("#rightPaddle").css('top', rightPaddle.y);
     $("#rightPaddle").css('left', rightPaddle.x);
+    $("#pong").css('top', pong.y);
+    $("#pong").css('left', pong.x)
   }
 
   // This function uses keyboard events to move the left and right 
@@ -135,14 +139,14 @@ function runProgram(){
     }
   }
   
-  /*
+  
   function startBall() {
-    pong.x = parseFloat($(id).css("left"));
-    pong.y = parseFloat($(id).css("top"));
-    pong.speedX = randomNum = (Math.random() * 3 + 2) * (Math.random() > 0.5 ? -1 : 1);
-    pong.speedY = (Math.random() * 0.45 + 0.3) * (Math.random() < 0.5 ? -1 : 1);
+    pong.x = parseFloat($("#pong").css("left"));
+    pong.y = parseFloat($("#pong").css("top"));
+    pong.speedX = (Math.random() * 8 + 3) * (Math.random() > 0.5 ? -1 : 1);
+    pong.speedY = (Math.random() * 5 + 1) * (Math.random() < 0.5 ? -1 : 1);
   }
-  */
+  
 
   function endGame() {
     // stop the interval timer
