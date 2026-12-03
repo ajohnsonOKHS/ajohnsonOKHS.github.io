@@ -35,7 +35,9 @@ function runProgram(){
   function update() {
     moveGameObjects();
     redrawGameObjects();
-    detectWallCollisions(pong);
+    //detectWallCollisions(pong);
+    //detectWallCollisions(leftPaddle);
+    //detectWallCollisions(rightPaddle);
   }
 
   /* 
@@ -44,7 +46,9 @@ function runProgram(){
   */
   function newFrame() {
     update();
-
+    pongCollisions();
+    paddleCollisions(leftPaddle);
+    paddleCollisions(rightPaddle);
   }
   
   /* 
@@ -124,16 +128,31 @@ function runProgram(){
     $("#pong").css('left', pong.x)
   }
 
-  // width = right, height = bottom
+  // width = right, height = bottom - detectWallCollisions was right under this
   // This function uses the x, y, bottom, and right sides of a gameObject to bounce
   // it off of whatever wall it hits by changing the speedX and speedY
-  function detectWallCollisions(gameObject) {
-    if (gameObject.x < LEFT_BOARD || gameObject.rightSide > BOARD_WIDTH) {
+
+  // This function bounces the pong off of the bottom and top borders by changing the speed
+  // and makes the pong reset in the middle of the board if it hits the left and right border
+  // (player misses the pong) by calling the resetBall function
+  function pongCollisions() {
+    if (pong.x < LEFT_BOARD || pong.rightSide > BOARD_WIDTH) {
       resetBall();
     }
-    if (gameObject.y < TOP_BOARD || gameObject.bottom > BOARD_HEIGHT) {
-      gameObject.y -= gameObject.speedY;
-      gameObject.speedY *= -1;
+    if (pong.y < TOP_BOARD || pong.bottom > BOARD_HEIGHT) {
+      pong.y -= pong.speedY;
+      pong.speedY *= -1;
+    }
+  }
+
+  // This function makes sure the paddles cannot leave the border(top and bottom) by changing 
+  // their y position
+  function paddleCollisions(paddle) {
+    if (paddle.y < TOP_BOARD) {
+      paddle.y = TOP_BOARD;
+    }
+    if (paddle.bottom > BOARD_HEIGHT) {
+      paddle.y = BOARD_HEIGHT + paddle.height;
     }
   }
 
@@ -191,3 +210,36 @@ function runProgram(){
   }
   
 }
+
+
+/* 
+TODO: 
+Fix the bottom and right borders so the ball cannot go past/bounces off
+WILL WORK ONCE BOTTOM BORDER IS FIXED- Make code so paddles cannot go past top and bottom border - seperate function from pong bc it glitches
+DONE - From line 212 the top border works so paddles cannot go past
+Make function so the pong will bounce off of the paddles
+
+*/
+
+/*
+CHANGES: 
+Changed detectWallCollisions(deleted) to pongCollisions(made new function)
+Inside startBall function: commented out x and y values bc the Pong function already declared that
+Inside Pong function the speedX and speedY are declared but have no value bc it is later assigned in the startBall function
+Made new function to detect is the paddles go past top and bottom border
+Commented out detectWallCollisions function calls in update function
+Deleted detectWallCollisions but kept comments and said where it was in comments
+Called two new functions stated on lines 215 and 216 in update function(two for the paddleCollisions function(left and right paddle))
+Old code:
+  function detectWallCollisions(gameObject) {
+    if (gameObject.x < LEFT_BOARD || gameObject.rightSide > BOARD_WIDTH) {
+      resetBall();
+    }
+    if (gameObject.y < TOP_BOARD || gameObject.bottom > BOARD_HEIGHT) {
+      gameObject.y -= gameObject.speedY;
+      gameObject.speedY *= -1;
+    }
+  }
+
+
+*/
