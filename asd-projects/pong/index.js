@@ -19,7 +19,7 @@ function runProgram(){
   // one-time setup
   let interval = setInterval(newFrame, FRAMES_PER_SECOND_INTERVAL);   // execute newFrame every 0.0166 seconds (60 Frames per second)
   $(document).on('eventType', handleEvent);                          // change 'eventType' to the type of event you want to handle
-  startBall();
+  //startBall();
 
   ////////////////////////////////////////////////////////////////////////////////
   ///////////////////////// CORE LOGIC ///////////////////////////////////////////
@@ -38,7 +38,7 @@ function runProgram(){
   by calling this function and executing the code inside.
   */
   function newFrame() {
-    
+    update();
 
   }
   
@@ -107,6 +107,7 @@ function runProgram(){
   function handleKeyDown(event) {
     if (event.key === "w") {
       leftPaddle.speedY = -5;
+  
       console.log("w pressed");
     }
     if (event.key === "s") {
