@@ -3,7 +3,7 @@ body {
   background-color: darkgreen;
 }
 
-.board {
+#board {
   width: 840px;
   height: 545px;
   border: 1px solid white;

@@ -10,7 +10,11 @@ function runProgram(){
   // Constant Variables
   const FRAME_RATE = 60;
   const FRAMES_PER_SECOND_INTERVAL = 1000 / FRAME_RATE;
-  
+  const BOARD_WIDTH = $("#board").width(); //right side of the board
+  const BOARD_HEIGHT = $("#board").height(); //bottom of the board
+  const TOP_BOARD = 0; //top side of the board
+  const LEFT_BOARD = 0; //left side of the board
+
   // Game Item Objects
   var pong = Pong("#pong");
   var leftPaddle = Paddle("#leftPaddle");
@@ -31,6 +35,9 @@ function runProgram(){
   function update() {
     moveGameObjects();
     redrawGameObjects();
+    detectWallCollisions(pong);
+    detectWallCollisions(leftPaddle);
+    detectWallCollisions(rightPaddle);
   }
 
   /* 
@@ -64,8 +71,8 @@ function runProgram(){
     pongInstance.y = parseFloat($(id).css("top"));
     pongInstance.speedX = 0;
     pongInstance.speedY = 0;
-    pongInstance.bottom = pongInstance.height + pongInstance.y;
-    pongInstance.rightSide = pongInstance.width + pongInstance.x;
+    pongInstance.bottom = pongInstance.y + pongInstance.height;
+    pongInstance.rightSide = pongInstance.x + pongInstance.width;
     return pongInstance;
   }
 
@@ -80,9 +87,20 @@ function runProgram(){
     paddleInstance.y;
     paddleInstance.speedX;
     paddleInstance.speedY;
-    paddleInstance.bottom = paddleInstance.height + paddleInstance.y;
-    paddleInstance.rightSide = paddleInstance.width + paddleInstance.x;
+    paddleInstance.bottom = paddleInstance.y + paddleInstance.height;
+    paddleInstance.rightSide = paddleInstance.x + paddleInstance.width;
     return paddleInstance;
+  }
+
+  // This function creates random values for the speedX and speedY of the pong so that when
+  // the game starts, the pong is always going a different speed and in a different direction.
+  // To change the speed, change the values being added in pong.speedX and pong.speedY 
+  // The first digit will be the fastest it can go and the second is the slowest
+  function startBall() {
+    pong.x = parseFloat($("#pong").css("left"));
+    pong.y = parseFloat($("#pong").css("top"));
+    pong.speedX = (Math.random() * 8 + 3) * (Math.random() > 0.5 ? -1 : 1);
+    pong.speedY = (Math.random() * 5 + 1) * (Math.random() < 0.5 ? -1 : 1);
   }
 
   // This function updates the y value of both paddles using
@@ -96,7 +114,7 @@ function runProgram(){
     pong.x += pong.speedX;
   }
 
-  // This function uses jquery to allow CSS elements(paddles) to move
+  // This function uses jquery to allow CSS elements(paddles and pong) to move
   function redrawGameObjects() {
     $("#leftPaddle").css('top', leftPaddle.y);
     $("#leftPaddle").css('left', leftPaddle.x);
@@ -106,12 +124,25 @@ function runProgram(){
     $("#pong").css('left', pong.x)
   }
 
+  // width = right, height = bottom
+  // This function uses the x, y, bottom, and right sides of a gameObject to bounce
+  // it off of whatever wall it hits by changing the speedX and speedY
+  function detectWallCollisions(gameObject) {
+    if (gameObject.x < LEFT_BOARD || gameObject.rightSide > BOARD_WIDTH) {
+      gameObject.x -= gameObject.speedX;
+      gameObject.speedX *= -1;
+    }
+    if (gameObject.y < TOP_BOARD || gameObject.bottom > BOARD_HEIGHT) {
+      gameObject.y -= gameObject.speedY;
+      gameObject.speedY *= -1;
+    }
+  }
+
   // This function uses keyboard events to move the left and right 
   // paddles up and down
   function handleKeyDown(event) {
     if (event.key === "w") {
       leftPaddle.speedY = -5;
-  
       console.log("w pressed");
     }
     if (event.key === "s") {
@@ -137,14 +168,6 @@ function runProgram(){
     if (event.key === "ArrowUp" || event.key === "ArrowDown") {
       rightPaddle.speedY = 0;
     }
-  }
-  
-  
-  function startBall() {
-    pong.x = parseFloat($("#pong").css("left"));
-    pong.y = parseFloat($("#pong").css("top"));
-    pong.speedX = (Math.random() * 8 + 3) * (Math.random() > 0.5 ? -1 : 1);
-    pong.speedY = (Math.random() * 5 + 1) * (Math.random() < 0.5 ? -1 : 1);
   }
   
 
