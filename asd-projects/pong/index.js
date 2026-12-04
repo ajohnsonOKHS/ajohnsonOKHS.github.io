@@ -103,8 +103,8 @@ function runProgram(){
   function startBall() {
     //pong.x = parseFloat($("#pong").css("left"));
    // pong.y = parseFloat($("#pong").css("top"));
-    pong.speedX = (Math.random() * 8 + 3) * (Math.random() > 0.5 ? -1 : 1);
-    pong.speedY = (Math.random() * 5 + 1) * (Math.random() < 0.5 ? -1 : 1);
+    pong.speedX = (Math.random() * 4 + 4) * (Math.random() > 0.5 ? -1 : 1);
+    pong.speedY = (Math.random() * 2 + 2) * (Math.random() < 0.5 ? -1 : 1);
   }
 
   // This function updates the y value of both paddles using
@@ -163,8 +163,8 @@ function runProgram(){
     pong.x = BOARD_WIDTH / 2;
     pong.y = BOARD_HEIGHT / 2;
     // Reused code to randomize speed and direction of pong after it resets
-    pong.speedX = (Math.random() * 8 + 3) * (Math.random() > 0.5 ? -1 : 1);
-    pong.speedY = (Math.random() * 5 + 1) * (Math.random() < 0.5 ? -1 : 1);
+    pong.speedX = (Math.random() * 4 + 4) * (Math.random() > 0.5 ? -1 : 1);
+    pong.speedY = (Math.random() * 2 + 2) * (Math.random() < 0.5 ? -1 : 1);
   }
 
 
@@ -220,6 +220,7 @@ DONE - Make code so paddles cannot go past top and bottom border - seperate func
 DONE - From line 212 the top border works so paddles cannot go past
 Make function so the pong will bounce off of the paddles
 Make a score board
+Make start timer that counts down from 3
 
 */
 
