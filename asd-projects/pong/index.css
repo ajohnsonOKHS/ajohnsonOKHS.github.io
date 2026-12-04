@@ -12,6 +12,28 @@ body {
   display: grid;
 }
 
+#scoreboardName {
+  top: 5px;
+  left: 900px;
+  width: 0px;
+  height: 0px;
+  position: absolute;
+  color: white;
+  place-items: center;
+}
+
+.scoreBoard {
+  width: 400px;
+  height: 200px;
+  top: 60px;
+  left: 900px;
+  background-color: black;
+  color: white;
+  border: 5px solid white;
+  position: absolute;
+  place-items: stretch;
+}
+
 #pong {
   width: 50px;
   height: 50px;

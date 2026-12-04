@@ -199,17 +199,10 @@ function runProgram(){
       rightPaddle.speedY = 0;
     }
   }
-  
 
-  function endGame() {
-    // stop the interval timer
-    clearInterval(interval);
-
-    // turn off event handlers
-    $(document).off();
-  }
-  
 }
+
+
 
 
 /* 
@@ -219,13 +212,15 @@ DONE - Fix the bottom and right borders so the ball cannot go past/bounces off (
 DONE - Make code so paddles cannot go past top and bottom border - seperate function from pong bc it glitches
 DONE - From line 212 the top border works so paddles cannot go past
 Make function so the pong will bounce off of the paddles
-Make a score board
-Make start timer that counts down from 3
+Make a score board -started: made board and started setup but I still have to figure out how to make
+      the labels for the leftPlayer and rightPlayer where I want them
+Make start timer that counts down from 5 -started
 
 */
 
 /*
 CHANGES: 
+Added a scoreboard and scoreboardName element to the html and css
 Changed detectWallCollisions(deleted) to pongCollisions(made new function)
 Commented out bottom and rightSide for both paddle and pong in Pong and Paddle make object function
 When doing collisions in both functions: added element x and element height/width
