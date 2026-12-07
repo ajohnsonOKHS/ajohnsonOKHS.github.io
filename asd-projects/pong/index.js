@@ -31,8 +31,7 @@ function runProgram(){
   $(document).on('ready', startBall);                          // change 'eventType' to the type of event you want to handle
   $(document).on('keydown', handleKeyDown);
   $(document).on('keyup', handleKeyUp);
-  startProgram()
-  startBall();
+  startProgram();
 
   ////////////////////////////////////////////////////////////////////////////////
   ///////////////////////// CORE LOGIC ///////////////////////////////////////////
