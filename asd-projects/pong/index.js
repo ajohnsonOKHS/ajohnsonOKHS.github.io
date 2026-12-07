@@ -28,16 +28,15 @@ function runProgram(){
 
   // one-time setup
   let interval = setInterval(newFrame, FRAMES_PER_SECOND_INTERVAL);   // execute newFrame every 0.0166 seconds (60 Frames per second)
-  $(document).on('eventType', handleEvent);                          // change 'eventType' to the type of event you want to handle
+  $(document).on('ready', startBall);                          // change 'eventType' to the type of event you want to handle
+  $(document).on('keydown', handleKeyDown);
+  $(document).on('keyup', handleKeyUp);
   startProgram()
   startBall();
 
   ////////////////////////////////////////////////////////////////////////////////
   ///////////////////////// CORE LOGIC ///////////////////////////////////////////
   ////////////////////////////////////////////////////////////////////////////////
-
-  $(document).on('keydown', handleKeyDown);
-  $(document).on('keyup', handleKeyUp);
 
   // This function calls all the functions needed to change the css and make everything move
   function update() {
