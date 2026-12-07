@@ -10,10 +10,10 @@ function runProgram(){
   // Constant Variables
   const FRAME_RATE = 60;
   const FRAMES_PER_SECOND_INTERVAL = 1000 / FRAME_RATE;
-  const BOARD_WIDTH = $("#board").width(); //right side of the board
-  const BOARD_HEIGHT = $("#board").height(); //bottom of the board
-  const TOP_BOARD = 0; //top side of the board
-  const LEFT_BOARD = 0; //left side of the board
+  const BOARD_WIDTH = $("#board").width(); // right side of the board
+  const BOARD_HEIGHT = $("#board").height(); // bottom of the board
+  const TOP_BOARD = 0; // top side of the board
+  const LEFT_BOARD = 0; // left side of the board
 
   // Game Item Objects
   var pong = Pong("#pong");
@@ -32,12 +32,11 @@ function runProgram(){
   $(document).on('keydown', handleKeyDown);
   $(document).on('keyup', handleKeyUp);
 
+  // This function calls all the functions needed to change the css and make everything move
   function update() {
     moveGameObjects();
     redrawGameObjects();
-    //detectWallCollisions(pong);
-    //detectWallCollisions(leftPaddle);
-    //detectWallCollisions(rightPaddle);
+
   }
 
   /* 
@@ -128,20 +127,29 @@ function runProgram(){
     $("#pong").css('left', pong.x)
   }
 
-  // width = right, height = bottom - detectWallCollisions was right under this
-  // This function uses the x, y, bottom, and right sides of a gameObject to bounce
-  // it off of whatever wall it hits by changing the speedX and speedY
-
   // This function bounces the pong off of the bottom and top borders by changing the speed
   // and makes the pong reset in the middle of the board if it hits the left and right border
   // (player misses the pong) by calling the resetBall function
   function pongCollisions() {
-    if (pong.x < LEFT_BOARD || pong.x + pong.width > BOARD_WIDTH) { // pong.x + pong.width = rightSide of paddle
+    if (pong.x < LEFT_BOARD || pong.x + pong.width > BOARD_WIDTH) { // pong.x + pong.width = rightSide of pong
       resetBall();
     }
-    if (pong.y < TOP_BOARD || pong.y + pong.height > BOARD_HEIGHT) { //pong.y + pong.height = bottom of paddle
+    if (pong.y < TOP_BOARD || pong.y + pong.height > BOARD_HEIGHT) { //pong.y + pong.height = bottom of pong
       pong.y -= pong.speedY;
       pong.speedY *= -1;
+    }
+    // Code so that the pong will bounce off of the paddles
+    if (pong.x <= leftPaddle.x + leftPaddle.width //paddle.x + paddle.width = right side of paddle
+          && pong.y + pong.height <= leftPaddle.y + leftPaddle.height //paddle.y + paddle.height = bottom of paddle
+          && pong.y >= leftPaddle.y) {
+        pong.x -= pong.speedX;
+        pong.speedX *= -1;
+    }
+    if (pong.x + pong.width >= rightPaddle.x 
+          && pong.y + pong.height <= rightPaddle.y + rightPaddle.height
+          && pong.y >= rightPaddle.y) {
+        pong.x -= pong.speedX;
+        pong.speedX *= -1;
     }
   }
 
@@ -211,7 +219,7 @@ DONE - Fix the bottom and right borders so the ball cannot go past/bounces off (
        for this step I had to write it as element.x + element.height/element.width for both pong and paddle)
 DONE - Make code so paddles cannot go past top and bottom border - seperate function from pong bc it glitches
 DONE - From line 212 the top border works so paddles cannot go past
-Make function so the pong will bounce off of the paddles
+DONE - Add to pongCollisions function so the pong will bounce off of the paddles
 Make a score board -started: made board and started setup but I still have to figure out how to put
       the labels for the leftPlayer and rightPlayer where I want them
 Make start timer that counts down from 5 -started
