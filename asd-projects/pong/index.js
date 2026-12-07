@@ -29,8 +29,8 @@ function runProgram(){
   // one-time setup
   let interval = setInterval(newFrame, FRAMES_PER_SECOND_INTERVAL);   // execute newFrame every 0.0166 seconds (60 Frames per second)
   $(document).on('eventType', handleEvent);                          // change 'eventType' to the type of event you want to handle
+  startProgram()
   startBall();
-  startProgram();
 
   ////////////////////////////////////////////////////////////////////////////////
   ///////////////////////// CORE LOGIC ///////////////////////////////////////////
@@ -51,7 +51,6 @@ function runProgram(){
   by calling this function and executing the code inside.
   */
   function newFrame() {
-    update();
     pongCollisions();
     paddleCollisions(leftPaddle);
     paddleCollisions(rightPaddle);
@@ -61,7 +60,6 @@ function runProgram(){
   Called in response to events.
   */
   function handleEvent(event) {
-
   }
 
   ////////////////////////////////////////////////////////////////////////////////
@@ -94,7 +92,6 @@ function runProgram(){
       if (countdownSeconds > 0) {
         $countdown.text("Starting in: " + countdownSeconds);
       } else {
-        $countdown.text("Go!");
         clearInterval(countdownInterval);
       }
     }, 1000);
@@ -102,7 +99,7 @@ function runProgram(){
     setTimeout(startInterval, initialDelay);
 
     function startInterval() {
-      setInterval(update, 1000 / FPS);
+      setInterval(update, 525 / FPS);
       $countdown.remove();
     }
   }
@@ -264,6 +261,13 @@ function runProgram(){
     }
   }
 
+  function endGame() {
+    // stop the interval timer
+    clearInterval(interval);
+
+    // turn off event handlers
+    $(document).off();
+  }
 }
 
 
@@ -284,15 +288,16 @@ DONE - Make a score: started- Made the css and code so if a paddle misses and th
                       rightScore++
                       rightScoreElement.text("Right Paddle Score: " + rightScore);
 2.Make code so that is any players score = 3, the game ends/resets
-1.Make start timer that counts down from 5 -started
-1. WHATS BEEN DONE: created an initialDelay constant variable: line 18
-                    created a FPS constant variable: line 17
-                    created a startProgram function and used code from debugger- line 71
-                    called startProgram(); on line 32
-                    countdown is on the screen but it starts at 1
-  TODO:  change the color of the countdown from red to white
-        make the game not start until the countdown is finished
-        DONE: make the countdown start at 3 instead of 1(changed initalDelay)
+3.Look at code for the 'eventType' and see what to change it to
+DONE - Make start timer that counts down from 5 -started
+    created an initialDelay constant variable: line 18
+    created a FPS constant variable: line 17
+    created a startProgram function and used code from debugger- line 71
+    called startProgram(); on line 32
+    changed text from red to white
+    changed some things so that the game will not start until the 
+    countdown is finsihed(moved update funtion call)
+    made the countdown start at 3 instead of 1(changed initalDelay)
 
 
 */
