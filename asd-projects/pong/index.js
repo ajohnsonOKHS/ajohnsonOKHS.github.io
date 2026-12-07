@@ -19,6 +19,10 @@ function runProgram(){
   var pong = Pong("#pong");
   var leftPaddle = Paddle("#leftPaddle");
   var rightPaddle = Paddle("#rightPaddle");
+  var leftScoreElement = $("#scoreLeft");
+  var rightScoreElement = $("#scoreRight");
+  var leftScore = 0;
+  var rightScore = 0;
 
   // one-time setup
   let interval = setInterval(newFrame, FRAMES_PER_SECOND_INTERVAL);   // execute newFrame every 0.0166 seconds (60 Frames per second)
@@ -129,21 +133,31 @@ function runProgram(){
 
   // This function bounces the pong off of the bottom and top borders by changing the speed
   // and makes the pong reset in the middle of the board if it hits the left and right border
-  // (player misses the pong) by calling the resetBall function
+  // (player misses the pong) by calling the resetBall function and adds 1 to the opposite
+  // players score(hits left wall = right player score goes up)
   function pongCollisions() {
-    if (pong.x < LEFT_BOARD || pong.x + pong.width > BOARD_WIDTH) { // pong.x + pong.width = rightSide of pong
+    if (pong.x < LEFT_BOARD) { 
       resetBall();
+      rightScore++
+      rightScoreElement.text("Right Player Score: " + rightScore);
+    }
+    if (pong.x + pong.width > BOARD_WIDTH) { // pong.x + pong.width = rightSide of pong
+      resetBall();
+      leftScore++;
+      leftScoreElement.text("Left Player Score: " + leftScore);
     }
     if (pong.y < TOP_BOARD || pong.y + pong.height > BOARD_HEIGHT) { //pong.y + pong.height = bottom of pong
       pong.y -= pong.speedY;
       pong.speedY *= -1;
     }
-    // Code so that the pong will bounce off of the paddles
+    // Code so that the pong will bounce off of the paddles and update the score when a certain
+    // paddle is hit
     if (pong.x <= leftPaddle.x + leftPaddle.width //paddle.x + paddle.width = right side of paddle
           && pong.y + pong.height <= leftPaddle.y + leftPaddle.height //paddle.y + paddle.height = bottom of paddle
           && pong.y >= leftPaddle.y) {
         pong.x -= pong.speedX;
         pong.speedX *= -1;
+        
     }
     if (pong.x + pong.width >= rightPaddle.x 
           && pong.y + pong.height <= rightPaddle.y + rightPaddle.height
@@ -220,8 +234,14 @@ DONE - Fix the bottom and right borders so the ball cannot go past/bounces off (
 DONE - Make code so paddles cannot go past top and bottom border - seperate function from pong bc it glitches
 DONE - From line 212 the top border works so paddles cannot go past
 DONE - Add to pongCollisions function so the pong will bounce off of the paddles
-Make a score board -started: made board and started setup but I still have to figure out how to put
-      the labels for the leftPlayer and rightPlayer where I want them
+DONE - Make a score: started- Made the css and code so if a paddle misses and the pong hits
+                       the wall, the other players score goes up by 1.
+                       CODE FOR UPDATING VALUE: 
+                       leftScore++;
+                       leftScoreElement.text("Left Paddle Score: " + leftScore);
+                      rightScore++
+                      rightScoreElement.text("Right Paddle Score: " + rightScore);
+Make code so that is any players score = 3, the game ends/resets
 Make start timer that counts down from 5 -started
 
 */
