@@ -172,19 +172,19 @@ function runProgram(){
   // paddles up and down
   function handleKeyDown(event) {
     if (event.key === "w") {
-      leftPaddle.speedY = -5;
+      leftPaddle.speedY = -6;
       console.log("w pressed");
     }
     if (event.key === "s") {
-      leftPaddle.speedY = 5;
+      leftPaddle.speedY = 6;
       console.log("s pressed");
     }
     if (event.key === "ArrowUp") {
-      rightPaddle.speedY = -5;
+      rightPaddle.speedY = -6;
       console.log("upArrow pressed");
     }
     if (event.key === "ArrowDown") {
-      rightPaddle.speedY = 5;
+      rightPaddle.speedY = 6;
       console.log("downArrow pressed");
     }
   }
@@ -212,7 +212,7 @@ DONE - Fix the bottom and right borders so the ball cannot go past/bounces off (
 DONE - Make code so paddles cannot go past top and bottom border - seperate function from pong bc it glitches
 DONE - From line 212 the top border works so paddles cannot go past
 Make function so the pong will bounce off of the paddles
-Make a score board -started: made board and started setup but I still have to figure out how to make
+Make a score board -started: made board and started setup but I still have to figure out how to put
       the labels for the leftPlayer and rightPlayer where I want them
 Make start timer that counts down from 5 -started
 
