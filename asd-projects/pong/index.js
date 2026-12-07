@@ -14,6 +14,8 @@ function runProgram(){
   const BOARD_HEIGHT = $("#board").height(); // bottom of the board
   const TOP_BOARD = 0; // top side of the board
   const LEFT_BOARD = 0; // left side of the board
+  const FPS = 25;
+  const initialDelay = 3000;
 
   // Game Item Objects
   var pong = Pong("#pong");
@@ -28,6 +30,7 @@ function runProgram(){
   let interval = setInterval(newFrame, FRAMES_PER_SECOND_INTERVAL);   // execute newFrame every 0.0166 seconds (60 Frames per second)
   $(document).on('eventType', handleEvent);                          // change 'eventType' to the type of event you want to handle
   startBall();
+  startProgram();
 
   ////////////////////////////////////////////////////////////////////////////////
   ///////////////////////// CORE LOGIC ///////////////////////////////////////////
@@ -64,6 +67,43 @@ function runProgram(){
   ////////////////////////////////////////////////////////////////////////////////
   ////////////////////////// HELPER FUNCTIONS ////////////////////////////////////
   ////////////////////////////////////////////////////////////////////////////////
+
+  function startProgram() {
+    var $countdown = $("<div>").attr("id", "countdown-timer").css({
+      position: "absolute",
+      top: "50%",
+      left: "50%",
+      transform: "translate(-50%, -50%)",
+      color: "red",
+      "font-weight": "bold",
+      "font-size": "5em",
+      "text-align": "center",
+      "z-index": 9999,
+      "pointer-events": "none",
+      width: "100%",
+    });
+    $countdown.appendTo("#board");
+
+    var countdownSeconds = initialDelay / 1000;
+    $countdown.text("Starting in: " + countdownSeconds);
+
+    var countdownInterval = setInterval(function () {
+      countdownSeconds--;
+      if (countdownSeconds > 0) {
+        $countdown.text("Starting in: " + countdownSeconds);
+      } else {
+        $countdown.text("Go!");
+        clearInterval(countdownInterval);
+      }
+    }, 1000);
+
+    setTimeout(startInterval, initialDelay);
+
+    function startInterval() {
+      setInterval(update, 1000 / FPS);
+      $countdown.remove();
+    }
+  }
 
   //This function is used to simplify making objects 
   // for variables using css values and jquery
@@ -241,8 +281,17 @@ DONE - Make a score: started- Made the css and code so if a paddle misses and th
                        leftScoreElement.text("Left Paddle Score: " + leftScore);
                       rightScore++
                       rightScoreElement.text("Right Paddle Score: " + rightScore);
-Make code so that is any players score = 3, the game ends/resets
-Make start timer that counts down from 5 -started
+2.Make code so that is any players score = 3, the game ends/resets
+1.Make start timer that counts down from 5 -started
+1. WHATS BEEN DONE: created an initialDelay constant variable: line 18
+                    created a FPS constant variable: line 17
+                    created a startProgram function and used code from debugger- line 71
+                    called startProgram(); on line 32
+                    countdown is on the screen but it starts at 1
+  TODO:  change the color of the countdown from red to white
+        make the game not start until the countdown is finished
+        DONE: make the countdown start at 3 instead of 1(changed initalDelay)
+
 
 */
 
