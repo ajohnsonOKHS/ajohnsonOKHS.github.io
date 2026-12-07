@@ -68,13 +68,15 @@ function runProgram(){
   ////////////////////////// HELPER FUNCTIONS ////////////////////////////////////
   ////////////////////////////////////////////////////////////////////////////////
 
+  // This function creates a 3 second countdown before the program starts to 
+  // ensure both players are ready using css and jquery
   function startProgram() {
     var $countdown = $("<div>").attr("id", "countdown-timer").css({
       position: "absolute",
       top: "50%",
       left: "50%",
       transform: "translate(-50%, -50%)",
-      color: "red",
+      color: "white",
       "font-weight": "bold",
       "font-size": "5em",
       "text-align": "center",
